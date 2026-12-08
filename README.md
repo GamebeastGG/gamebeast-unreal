@@ -1,6 +1,12 @@
 # [Gamebeast](https://gamebeast.gg/) Unreal Engine SDK
 
-_Documentation: https://docs.gamebeast.gg/sdk/unreal_
+Add analytics, experiments, and remote config to your Unreal Engine game in one step.
+
+```bash
+git submodule add https://github.com/GamebeastGG/gamebeast-unreal.git Plugins/Gamebeast
+```
+
+Docs: https://docs.gamebeast.gg/sdk/unreal. AI agents can set it up for you through the [Gamebeast MCP server](https://docs.gamebeast.gg/docs/mcp).
 
 Client SDK for Unreal Engine 5.3 and later. It ships **Markers**, **Remote Configurations**, **Experiments** and **Cohorts**, from both C++ and Blueprint.
 
