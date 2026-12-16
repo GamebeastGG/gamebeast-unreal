@@ -96,7 +96,7 @@ bool UGamebeastSubsystem::SetupWithOptions(const FGamebeastSetupOptions& Options
 		Gamebeast::Environment::Resolve(Options.Environment, GIsEditor, bUnsupportedEnvironment);
 	if (bUnsupportedEnvironment)
 	{
-		GB_WARN(TEXT("Environment '%s' is not supported yet: use \"production\", \"development\", or leave it empty. Using '%s'."),
+		GB_WARN(TEXT("Environment '%s' is not an environment key: use \"production\", \"development\", a custom environment's key, or leave it empty. Using '%s'."),
 			*Options.Environment, *EnvironmentAlias);
 	}
 

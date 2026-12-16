@@ -120,7 +120,7 @@ Results are cached for a minute; membership is recomputed by the backend, so tre
 | --- | --- | --- |
 | `ApiKey` | none | Required SDK Key. |
 | `DistinctId` | auto | Code only. The local user's id; omit for an anonymous, persisted one. |
-| `Environment` | empty (automatic) | `production` or `development`. Empty is development in the editor (including PIE) and production in packaged builds. Other values log a warning and are treated as empty. |
+| `Environment` | empty (automatic) | `production`, `development`, or a custom environment's key from the dashboard (e.g. `staging`). Empty is development in the editor (including PIE) and production in packaged builds. Configurations, experiments, markers and cohorts all go to it; Gamebeast refuses a key the project lacks or the API key isn't granted. |
 | `Configurations` | none | Configurations to preload and gate `OnReady` on. Others load on first use. |
 | `UserProperties` | none | Code only. Custom targeting properties. |
 | `Rates.MarkerFlushRate` | `30` | Seconds between marker sends. At least 5. |

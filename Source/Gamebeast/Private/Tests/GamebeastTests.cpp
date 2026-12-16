@@ -86,21 +86,17 @@ bool FGamebeastEnvironmentTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("explicit development in a build"), Resolve(TEXT("Development"), false, bUnsupported), Development);
 	TestFalse(TEXT("development is supported"), bUnsupported);
 	TestEqual(TEXT("studio is development"), Resolve(TEXT("studio"), false, bUnsupported), Development);
-	TestEqual(TEXT("custom falls back in a build"), Resolve(TEXT("Staging"), false, bUnsupported), Production);
-	TestTrue(TEXT("custom is unsupported"), bUnsupported);
-	TestEqual(TEXT("custom falls back in editor"), Resolve(TEXT("staging"), true, bUnsupported), Development);
+	TestEqual(TEXT("custom passes through in a build"), Resolve(TEXT("Staging"), false, bUnsupported), FString(TEXT("staging")));
+	TestFalse(TEXT("custom is supported"), bUnsupported);
+	TestEqual(TEXT("custom passes through in editor, slugged"), Resolve(TEXT("QA Soak"), true, bUnsupported), FString(TEXT("qa-soak")));
 	TestEqual(TEXT("junk falls back"), Resolve(TEXT("!!!"), false, bUnsupported), Production);
 	TestTrue(TEXT("junk is unsupported"), bUnsupported);
 
 	// The Unity SDK sent isstudio=false for development, so its development markers landed in
 	// production. Development must be true.
-	bool bSupported = false;
-	TestFalse(TEXT("production is not studio"), ToLegacyIsStudio(Production, bSupported));
-	TestTrue(TEXT("production supported"), bSupported);
-	TestTrue(TEXT("development is studio"), ToLegacyIsStudio(Development, bSupported));
-	TestTrue(TEXT("development supported"), bSupported);
-	TestTrue(TEXT("custom falls back to studio"), ToLegacyIsStudio(TEXT("staging"), bSupported));
-	TestFalse(TEXT("custom unsupported on v1"), bSupported);
+	TestFalse(TEXT("production is not studio"), ToLegacyIsStudio(Production));
+	TestTrue(TEXT("development is studio"), ToLegacyIsStudio(Development));
+	TestTrue(TEXT("custom is studio for an old backend"), ToLegacyIsStudio(TEXT("staging")));
 	return true;
 }
 

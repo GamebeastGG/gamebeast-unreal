@@ -110,25 +110,15 @@ void FGamebeastApiClient::Send(
 	Request->SetHeader(TEXT("authorization"), ApiKey);
 	Request->SetHeader(TEXT("sdkversion"), UserAgentVersion());
 
+	// Every route names the environment; on v1 it wins over `isstudio` (sdk-contract 1.4.0).
+	Request->SetHeader(TEXT("environment"), EnvironmentAlias);
 	if (bLegacyV1)
 	{
-		// TODO(post-release): custom environments. v1 picks the environment from `isstudio`
-		// only, so an alias other than production/development cannot be addressed here.
-		bool bSupported = true;
-		const bool bIsStudio = Gamebeast::Environment::ToLegacyIsStudio(EnvironmentAlias, bSupported);
-		if (!bSupported && !bWarnedLegacyEnvironment)
-		{
-			bWarnedLegacyEnvironment = true;
-			GB_WARN(TEXT("Environment '%s' is not supported for markers and cohorts yet; they go to development."),
-				*EnvironmentAlias);
-		}
+		// Only a backend older than 1.4.0 reads it.
+		const bool bIsStudio = Gamebeast::Environment::ToLegacyIsStudio(EnvironmentAlias);
 		Request->SetHeader(TEXT("isstudio"), bIsStudio ? TEXT("true") : TEXT("false"));
 		Request->SetHeader(TEXT("serverid"), SessionId.Left(MarkerServerIdMaxLength));
 		Request->SetHeader(TEXT("universeid"), TEXT("0"));
-	}
-	else
-	{
-		Request->SetHeader(TEXT("environment"), EnvironmentAlias);
 	}
 	for (const TPair<FString, FString>& Header : ExtraHeaders)
 	{

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Custom environments: `Environment` takes a custom environment's key from the dashboard (e.g. `staging`), and markers and cohorts reach it too. Every request sends the `environment` header, which the v1 routes read since `@gamebeast/sdk-contract` 1.4.0; `isstudio` is still sent for older backends. Before, any value other than production or development logged a warning and fell back to automatic. A key the project lacks, or the API key isn't granted, is refused by Gamebeast with 403.
+
 ## 0.1.1
 
 - Builds on Unreal Engine 5.8 and 5.9. 5.8 keys `FJsonObject` fields by `UE::FSharedString` instead of `FString`, so the SDK no longer copies keys straight into `FString`s or looks them up with `Values.Find`. The same source still builds on 5.3 through 5.7.
