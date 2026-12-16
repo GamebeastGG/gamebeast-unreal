@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Gamebeast Unreal Engine SDK",
+  "description": "Gamebeast for apps, websites, and games built with Unreal Engine 5.3 and later: analytics markers, remote configurations evaluated per user, A/B test experiments, and cohorts, from C++ and Blueprint through UGamebeastSubsystem.",
+  "folders": [],
+  "excludeFolders": ["Source/Gamebeast/Private", "Resources", "Config"],
+  "excludeFiles": ["STORE_LISTING.md", "CHANGELOG.md", "LICENSE"],
+  "rules": [
+    "Install the plugin into the project's Plugins/Gamebeast folder, for example with git submodule add https://github.com/GamebeastGG/gamebeast-unreal.git Plugins/Gamebeast.",
+    "Add \"Gamebeast\" to PublicDependencyModuleNames in the game module's .Build.cs before calling the SDK from C++.",
+    "Set the SDK key in Project Settings > Plugins > Gamebeast, or call SetupWithOptions from the GameInstance's Init.",
+    "Get services from UGamebeastSubsystem::Get(WorldContext): GetMarkers()->SendMarker for events, GetConfigs() for remote values.",
+    "Configuration paths start with the configuration alias, for example \"MyConfig.PlayerSpeed\". Read values inside OnReady or with Observe."
+  ]
+}

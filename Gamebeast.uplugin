@@ -8,7 +8,7 @@
   "CreatedBy": "Gamebeast",
   "CreatedByURL": "https://gamebeast.gg",
   "DocsURL": "https://docs.gamebeast.gg/sdk/unreal",
-  "SupportURL": "https://docs.gamebeast.gg",
+  "SupportURL": "https://github.com/GamebeastGG/gamebeast-unreal/issues",
   "CanContainContent": false,
   "IsBetaVersion": true,
   "Installed": false,
