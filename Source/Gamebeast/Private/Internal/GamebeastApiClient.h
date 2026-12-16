@@ -127,5 +127,4 @@ private:
 	FString ApiKey;
 	FString BaseUrl;
 	FString EnvironmentAlias;
-	bool bWarnedLegacyEnvironment = false;
 };

@@ -50,19 +50,18 @@ namespace Gamebeast::Environment
 		{
 			return Development;
 		}
-		// TODO(post-release): custom environments. Pass other aliases through once they exist.
-		bOutUnsupported = true;
-		return Automatic;
+		if (Alias.IsEmpty())
+		{
+			// Nothing a project could name, e.g. "!!!".
+			bOutUnsupported = true;
+			return Automatic;
+		}
+		// A custom environment's key, e.g. "staging". The backend refuses one the project lacks.
+		return Alias;
 	}
 
-	bool ToLegacyIsStudio(const FString& Alias, bool& bSupported)
+	bool ToLegacyIsStudio(const FString& Alias)
 	{
-		if (Alias == Production)
-		{
-			bSupported = true;
-			return false;
-		}
-		bSupported = Alias == Development;
-		return true;
+		return Alias != Production;
 	}
 }
